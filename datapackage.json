@@ -1,0 +1,217 @@
+{
+  "name": "nuclear-tests",
+  "title": "Nuclear weapons tests by country",
+  "description": "Every nuclear test explosion by country and year since 1945, 2,056 in all. Testing peaked at 178 in 1962; since 1998 only North Korea has tested.",
+  "keywords": [
+    "nuclear tests by year",
+    "nuclear weapons testing",
+    "nuclear test explosions",
+    "atmospheric nuclear tests",
+    "north korea nuclear tests",
+    "arms control"
+  ],
+  "licenses": [
+    {
+      "name": "Facts (no copyright)",
+      "title": "Test counts are facts compiled by the Arms Control Association; this table holds no ACA text and links to its fact sheet. Source: Arms Control Association, The Nuclear Testing Tally.",
+      "path": "https://www.armscontrol.org/factsheets/nuclear-testing-tally"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arms Control Association, The Nuclear Testing Tally (fact sheet, last reviewed October 2025)",
+      "path": "https://www.armscontrol.org/factsheets/nuclear-testing-tally"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "status": "enriched",
+  "resources": [
+    {
+      "path": "data/nuclear-tests-by-year.csv",
+      "name": "by-year",
+      "title": "Nuclear test explosions by country and year, 1945-2017",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "country"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Testing country (USSR/Russia combined).",
+            "constraints": {
+              "enum": [
+                "United States",
+                "USSR/Russia",
+                "United Kingdom",
+                "France",
+                "China",
+                "India",
+                "Pakistan",
+                "North Korea"
+              ]
+            }
+          },
+          {
+            "name": "tests",
+            "type": "integer",
+            "description": "Nuclear test explosions that year, as counted by the ACA (simultaneous explosions counted as one test for India and Pakistan in 1998). Rows start from a country's first test."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/nuclear-tests-by-type.csv",
+      "name": "by-type",
+      "title": "Nuclear test explosions by country and type, 1945-2017",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "test_type"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Testing country.",
+            "constraints": {
+              "enum": [
+                "United States",
+                "USSR/Russia",
+                "United Kingdom",
+                "France",
+                "China",
+                "India",
+                "Pakistan",
+                "North Korea"
+              ]
+            }
+          },
+          {
+            "name": "test_type",
+            "type": "string",
+            "description": "atmospheric or underground, as classified by the ACA.",
+            "constraints": {
+              "enum": [
+                "atmospheric",
+                "underground"
+              ]
+            }
+          },
+          {
+            "name": "tests",
+            "type": "integer",
+            "description": "Number of tests."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "tests-per-year",
+      "title": "Nuclear testing peaked at 178 explosions in 1962; since 1998 only North Korea has tested",
+      "description": "Nuclear test explosions per year by country, 1945-2017 (no tests since). The US and the Soviet Union carried out 1,745 of the 2,056 tests.",
+      "resources": [
+        "by-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.tests)",
+            "as": "n"
+          }
+        ],
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "labelExpr": "toNumber(datum.label) % 10 === 0 ? datum.label : ''"
+            }
+          },
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Nuclear test explosions",
+            "stack": "zero"
+          },
+          "color": {
+            "field": "country",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "United States",
+              "USSR/Russia",
+              "United Kingdom",
+              "France",
+              "China",
+              "India",
+              "Pakistan",
+              "North Korea"
+            ],
+            "scale": {
+              "domain": [
+                "United States",
+                "USSR/Russia",
+                "United Kingdom",
+                "France",
+                "China",
+                "India",
+                "Pakistan",
+                "North Korea"
+              ],
+              "range": [
+                "#111827",
+                "#4c6a92",
+                "#8b929d",
+                "#6fa8dc",
+                "#c0392b",
+                "#e59866",
+                "#a569bd",
+                "#d4ac0d"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "year",
+              "title": "Year"
+            },
+            {
+              "field": "country",
+              "title": "Country"
+            },
+            {
+              "field": "n",
+              "title": "Tests"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

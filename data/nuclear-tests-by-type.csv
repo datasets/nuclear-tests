@@ -1,0 +1,17 @@
+country,test_type,tests
+United States,atmospheric,215
+USSR/Russia,atmospheric,219
+United Kingdom,atmospheric,21
+France,atmospheric,50
+China,atmospheric,23
+India,atmospheric,0
+Pakistan,atmospheric,0
+North Korea,atmospheric,0
+United States,underground,815
+USSR/Russia,underground,496
+United Kingdom,underground,24
+France,underground,160
+China,underground,22
+India,underground,3
+Pakistan,underground,2
+North Korea,underground,6
