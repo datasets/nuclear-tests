@@ -1,4 +1,4 @@
-Every nuclear test explosion by country and year since 1945, 2,056 in all. Testing peaked at 178 in 1962; since 1998 only North Korea has tested. From the Arms Control Association's Nuclear Testing Tally.
+Nuclear testing peaked at 178 explosions in 1962, and since 1998 only North Korea has tested. Every nuclear test explosion by country and year since 1945, 2,056 in all, from the Arms Control Association. From the Arms Control Association's Nuclear Testing Tally.
 
 This is a frozen snapshot of the tally as last reviewed by the ACA in October 2025 (see Upkeep).
 
