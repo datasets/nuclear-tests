@@ -194,6 +194,11 @@
                 "#a569bd",
                 "#d4ac0d"
               ]
+            },
+            "legend": {
+              "orient": "bottom",
+              "columns": 3,
+              "labelLimit": 300
             }
           },
           "tooltip": [
